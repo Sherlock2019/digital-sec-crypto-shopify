@@ -1,0 +1,11 @@
+{
+  "name": "digital-investment-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Digital Securities Factory demo: issuer launch wizard, broker portal, control room (mock data, no dependencies)",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

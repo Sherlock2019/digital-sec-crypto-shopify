@@ -4,6 +4,9 @@
 
 Prepared by Dzoan Nguyen Tran, DevOps and Cloud Engineer · 12 November 2026 · for exchange security, custody and platform leadership
 
+> **Two separate apps live in this repo.** This page and `./start.sh` (port 3510) are the crypto hot-wallet demo.
+> The **Digital Investment Studio** (AI platform to create and distribute digital securities) is a different app with its own backend in [`securities/`](securities/README.md): start it with `cd securities && ./start.sh` and open http://127.0.0.1:3520/studio (backend console: /backend).
+
 > Simulation only: mock funds, mock signer, no real private keys, no exchange connectivity. Every control below runs as real code against simulated balances so it can be inspected, attacked and measured.
 
 ---

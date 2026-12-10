@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# SAIFE Trade POC launcher — local machine or AWS EC2 (Amazon Linux 2023 / Ubuntu).
+# ./start.sh  starts the DIGITAL INVESTMENT STUDIO (securities/: Shopify-style studio + its backend, port 3520)
+#             and opens the Studio and the Backend in the browser. Same options as securities/start.sh.
 #
+# ./start.sh --trading [options]  starts the older SAIFE Trade crypto demo instead (port 3510):
 #   ./start.sh               start in the background, wait until healthy, print URLs
 #   ./start.sh --install     also install Node.js 20 if missing (EC2 first run; needs sudo)
 #   ./start.sh --public      listen on all interfaces (EC2). Restrict the Security Group to your IP!
@@ -14,6 +16,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Default: the Digital Investment Studio. Only --trading starts the older crypto demo below.
+if [ "${1:-}" = "--trading" ]; then shift; else exec ./securities/start.sh "$@"; fi
+
 INSTALL=0; PUBLIC=0; FG=0; TLS=0; ACTION=up
 for a in "$@"; do
   case "$a" in
@@ -24,7 +29,7 @@ for a in "$@"; do
     --stop) ACTION=stop ;;
     --status) ACTION=status ;;
     --logs) ACTION=logs ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "Unknown option: $a" >&2; exit 2 ;;
   esac
 done
